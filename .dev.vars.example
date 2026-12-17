@@ -1,0 +1,27 @@
+# Copy this file to .dev.vars for local development.
+# Never commit .dev.vars. Never put these values in wrangler.jsonc.
+#
+# Make your own long random strings. Do not use the samples below on a public site.
+#   node --eval "console.log(require('node:crypto').randomBytes(24).toString('hex'))"
+
+ADMIN_TOKEN=replace-with-your-own-long-random-string
+IP_SALT=replace-with-a-different-long-random-string
+
+# Feature flags normally live in site.config.json.
+# An environment variable overrides the file when you set one.
+# REQUIRE_EMAIL=0
+# REQUIRE_HOME_APPROVAL=0
+
+# Email sender. Leave unset on your laptop: the code prints in the wrangler log.
+# Set EMAIL_SENDER=noop to pretend to send and deliver nothing.
+# Set EMAIL_SENDER=resend plus the two values under it to send real mail.
+# EMAIL_SENDER=console
+# RESEND_API_KEY=
+# EMAIL_FROM=Example Community Issues <issues@example.com>
+
+# How long a sign-in code lasts, in seconds. Default is 600 (10 minutes).
+# CODE_TTL_SECONDS=600
+
+# Local testing only. Never set this on a public site.
+# When it is 1 and EMAIL_SENDER is console, the sign-in response includes the code.
+# DEV_EXPOSE_CODES=0

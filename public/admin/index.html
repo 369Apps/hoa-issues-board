@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Admin</title>
+  <link rel="stylesheet" href="/board.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow" id="siteName">Community issues</p>
+      <h1>Admin</h1>
+      <p class="lead">Approve suggestions, check new addresses, and remove a bad vote. Neighbors cannot see this page.</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <section class="card" id="login">
+      <label class="lbl" for="token">Admin token</label>
+      <input id="token" type="password" autocomplete="off" />
+      <div class="actions"><button class="btn" id="loginBtn" type="button">Open admin</button></div>
+      <p class="msg err hidden" id="loginErr"></p>
+    </section>
+
+    <main id="panel" class="hidden">
+      <div class="stats">
+        <div class="stat"><b id="stHomes">0</b><span>homes voted</span></div>
+        <div class="stat"><b id="stVotes">0</b><span>votes counted</span></div>
+        <div class="stat"><b id="stPending">0</b><span>waiting for review</span></div>
+      </div>
+      <p class="note" id="modeNote"></p>
+      <p class="msg hidden" id="adminMsg"></p>
+
+      <h2>Issues and suggestions</h2>
+      <div id="issues"></div>
+
+      <div class="card">
+        <h3>Add an issue</h3>
+        <label class="lbl" for="aTitle">Title</label>
+        <input id="aTitle" type="text" maxlength="80" />
+        <label class="lbl" for="aDesc">Short description</label>
+        <textarea id="aDesc" maxlength="300"></textarea>
+        <div class="actions"><button class="btn" id="addBtn" type="button">Add issue</button></div>
+      </div>
+
+      <h2>Addresses to check</h2>
+      <div id="homes"></div>
+
+      <h2>All votes</h2>
+      <p class="note">Only you can see which home voted. Remove a vote if it looks wrong.</p>
+      <div class="scroll">
+        <table id="votes">
+          <thead><tr><th>Issue</th><th>Home</th><th>Vote</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="actions">
+        <button class="btn small" id="logoutBtn" type="button">Log out</button>
+        <a class="btn small" href="/">View public page</a>
+      </div>
+    </main>
+
+    <footer>
+      <p id="footer">Neighbor-run page, not an official HOA site</p>
+    </footer>
+  </div>
+  <script src="/admin.js"></script>
+</body>
+</html>
