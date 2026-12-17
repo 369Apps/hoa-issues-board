@@ -1,0 +1,11 @@
+{
+  "siteName": "Example Community Issues",
+  "footer": "Neighbor-run page, not an official HOA site",
+  "requireEmail": false,
+  "requireHomeApproval": false,
+  "streets": [
+    { "key": "maple st", "label": "Maple Street", "names": ["maple"] },
+    { "key": "oak ave", "label": "Oak Avenue", "names": ["oak"] },
+    { "key": "cedar ln", "label": "Cedar Lane", "names": ["cedar"] }
+  ]
+}

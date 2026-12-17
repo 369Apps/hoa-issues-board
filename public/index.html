@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Community issues</title>
+  <link rel="stylesheet" href="/board.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Neighbor issues board</p>
+      <h1 id="siteName">Community issues</h1>
+      <p class="lead">Vote on what matters in your neighborhood. Each home gets one vote on each issue. The highest net score rises to the top.</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <div id="sessionBar" class="card session-bar hidden">
+      <span id="sessionText">You are signed in.</span>
+      <button id="signOut" class="text-link" type="button">Sign out</button>
+    </div>
+
+    <section class="card hidden" id="authCard" aria-labelledby="authTitle">
+      <h2 id="authTitle">Sign in to vote</h2>
+      <p class="note" style="margin-top:0">Browsing is open to everyone. To vote or suggest an issue, enter your email. We will send a 6-digit code.</p>
+      <div id="authEmailStep">
+        <label class="lbl" for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" maxlength="120" />
+        <button class="btn" id="sendCode" type="button" style="margin-top:12px">Email me a code</button>
+      </div>
+      <div id="authCodeStep" class="hidden">
+        <label class="lbl" for="code">6-digit code</label>
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+        <button class="btn" id="verifyCode" type="button" style="margin-top:12px">Sign in</button>
+        <button class="text-link" id="resendCode" type="button">Send a new code</button>
+      </div>
+      <p class="msg hidden" id="signInNote"></p>
+    </section>
+
+    <section class="card" id="homeCard" aria-labelledby="homeTitle">
+      <div id="homeForm">
+        <h2 id="homeTitle">Your home</h2>
+        <p class="note" id="homeNote" style="margin-top:0">We use your address only to keep it to one vote per home. Neighbors never see how you voted.</p>
+        <div class="row">
+          <div>
+            <label class="lbl" for="house">House number</label>
+            <input id="house" type="tel" inputmode="numeric" autocomplete="off" maxlength="5" />
+          </div>
+          <div>
+            <label class="lbl" for="street">Street</label>
+            <select id="street"><option value="">Pick your street</option></select>
+          </div>
+        </div>
+        <div id="otherWrap" class="hidden">
+          <label class="lbl" for="other">Type your street name</label>
+          <input id="other" type="text" autocomplete="off" maxlength="40" />
+          <p class="note">Your votes will count after a quick check.</p>
+        </div>
+        <button class="btn" id="saveHome" type="button" style="margin-top:14px">Save my home</button>
+        <p class="msg err hidden" id="homeErr"></p>
+      </div>
+      <div id="homeSaved" class="home-saved hidden">
+        <div>Voting as <strong id="homeText"></strong></div>
+        <button class="text-link" id="changeHome" type="button">Change</button>
+      </div>
+    </section>
+
+    <p class="msg hidden" id="pendingNote"></p>
+    <p class="msg err hidden" id="listErr"></p>
+    <p class="legend">Up and Down are one vote each. Net is up minus down.</p>
+    <main id="list" aria-live="polite"><p class="note">Loading issues...</p></main>
+
+    <section id="suggestBox">
+      <button class="btn btn-2" id="showSuggest" type="button">Suggest an issue</button>
+      <form class="card hidden" id="suggestForm" style="margin-top:12px" novalidate>
+        <h2>Suggest an issue</h2>
+        <p class="note" style="margin-top:0">Keep it kind and short. New ideas stay hidden until an admin approves them.</p>
+        <label class="lbl" for="sTitle">Title</label>
+        <input id="sTitle" type="text" maxlength="80" autocomplete="off" />
+        <label class="lbl" for="sDesc">Short description (optional)</label>
+        <textarea id="sDesc" maxlength="300"></textarea>
+        <p class="note" id="sHome"></p>
+        <button class="btn" type="submit" style="margin-top:12px">Send suggestion</button>
+        <button class="text-link" id="cancelSuggest" type="button">Cancel</button>
+        <p class="msg hidden" id="sMsg"></p>
+      </form>
+    </section>
+
+    <footer>
+      <p id="footer">Neighbor-run page, not an official HOA site</p>
+      <p><a href="/admin/">Admin</a></p>
+    </footer>
+  </div>
+  <script src="/board.js"></script>
+</body>
+</html>

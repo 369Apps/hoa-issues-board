@@ -1,0 +1,22 @@
+{
+  "name": "hoa-issues-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted issues board for any homeowners association. One vote per home.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "wrangler pages dev ./public --ip 127.0.0.1 --port 8788 --persist-to .wrangler/state --show-interactive-dev-session=false",
+    "db:reset": "node scripts/db-reset.mjs",
+    "test": "node test/run.mjs && node scripts/check-clean.mjs",
+    "check:clean": "node scripts/check-clean.mjs",
+    "types": "wrangler types"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "wrangler": "4.175.0"
+  }
+}
